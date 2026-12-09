@@ -1,4 +1,4 @@
-const CACHE_NAME="excel-study-offline-v2";
+const CACHE_NAME="excel-study-offline-v3";
 const CORE_FILES=["/","/index.html","/app.html.gz","/style.css.gz","/questions.js.gz","/script.js.gz","/quiz-feedback.js","/redesign.css","/manifest.webmanifest","/offline.html","/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await Promise.all(CORE_FILES.map(async path=>{try{const r=await fetch(path,{cache:"reload"});if(r.ok)await cache.put(path,r)}catch(_){}}));try{const r=await fetch("https://unpkg.com/lucide@latest",{mode:"no-cors",cache:"reload"});await cache.put("https://unpkg.com/lucide@latest",r)}catch(_){}await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("excel-study-")&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})()));
