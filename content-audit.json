@@ -1,0 +1,14 @@
+{
+  "total": 164,
+  "by_type": {
+    "true_false": 58,
+    "mcq": 65,
+    "direct": 41
+  },
+  "exact_text_duplicates": 0,
+  "missing_answers": 0,
+  "needs_manual_review": 11,
+  "pending_independent_verification": 153,
+  "educational_images_verified": 0,
+  "note": "كشف التكرار نصي فقط؛ لا يعني عدم وجود تشابه معنوي. لم يكتمل التحقق العلمي المستقل من الأسئلة والإجابات."
+}
