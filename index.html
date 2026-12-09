@@ -54,7 +54,7 @@
           ::selection{background:#555b64;color:white}
         `;
         parsed.head.appendChild(themeStyle);
-        const redesignLink=parsed.createElement("link");redesignLink.rel="stylesheet";redesignLink.href="/redesign.css?v=2";parsed.head.appendChild(redesignLink);
+        const redesignLink=parsed.createElement("link");redesignLink.rel="stylesheet";redesignLink.href="/redesign.css?v=3";parsed.head.appendChild(redesignLink);
         parsed.querySelectorAll("script").forEach(script=>script.remove());
         const questionScript=parsed.createElement("script");questionScript.textContent=questions;parsed.body.appendChild(questionScript);
         const iconsScript=parsed.createElement("script");iconsScript.src="https://unpkg.com/lucide@latest";parsed.body.appendChild(iconsScript);
