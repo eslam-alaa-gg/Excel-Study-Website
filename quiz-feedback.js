@@ -93,11 +93,7 @@
       panel.appendChild(next);
     }
     next.classList.remove("hidden");
-    timer = setTimeout(() => {
-      timer = null;
-      if (!$("nextButton").disabled) $("nextButton").click();
-      else next.textContent = "انتهت الأسئلة";
-    }, 5000);
+    // لا تنتقل تلقائياً بعد الإجابة؛ ينتقل المستخدم يدوياً بزر «السؤال التالي».
   }
   function ensureWrittenSubmit() {
     const q = currentQuestion();
