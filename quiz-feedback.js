@@ -115,6 +115,15 @@
       showFeedback(q, null, correct);
     });
   }
+  // Block scripted navigation after feedback; real user clicks remain allowed.
+  document.addEventListener("click", event => {
+    const nextButton = event.target.closest("#nextButton");
+    if (nextButton && !event.isTrusted && !$("answerPanel")?.classList.contains("hidden")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
   document.addEventListener("click", event => {
     const choiceButton = event.target.closest("#answerChoices .choice");
     if (!choiceButton) return;
