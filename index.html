@@ -54,12 +54,13 @@
           ::selection{background:#555b64;color:white}
         `;
         parsed.head.appendChild(themeStyle);
-        const redesignLink=parsed.createElement("link");redesignLink.rel="stylesheet";redesignLink.href="/redesign.css?v=3";parsed.head.appendChild(redesignLink);
+        const redesignLink=parsed.createElement("link");redesignLink.rel="stylesheet";redesignLink.href="/redesign.css?v=4";parsed.head.appendChild(redesignLink);
         parsed.querySelectorAll("script").forEach(script=>script.remove());
         const questionScript=parsed.createElement("script");questionScript.textContent=questions;parsed.body.appendChild(questionScript);
         const iconsScript=parsed.createElement("script");iconsScript.src="https://unpkg.com/lucide@latest";parsed.body.appendChild(iconsScript);
         const appScript=parsed.createElement("script");appScript.textContent=app;parsed.body.appendChild(appScript);
         const feedbackScript=parsed.createElement("script");feedbackScript.src="quiz-feedback.js";parsed.body.appendChild(feedbackScript);
+        const examScript=parsed.createElement("script");examScript.src="/exam.js?v=1";parsed.body.appendChild(examScript);
         document.open();document.write("<!doctype html>\n"+parsed.documentElement.outerHTML);document.close();
       }catch(error){
         const box=document.getElementById("boot");
