@@ -75,7 +75,7 @@
   }
   document.addEventListener("click",e=>{
     const trigger=e.target.closest("button,a,[role='button'],[tabindex]");if(!trigger||trigger.closest("#excelExamOverlay"))return;
-    const label=norm(trigger.innerText||trigger.textContent);if(!label||!label.includes("الامتحان"))return;
+    const label=norm(trigger.innerText||trigger.textContent);if(!label||!label.includes("امتحان"))return;
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open();
   },true);
 })();
