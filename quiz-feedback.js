@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   let timer = null;
   let handledQuestion = null;
+  let allowManualNext = false;
   const statsKey = "excel-study-answer-stats-v1";
   let answerStats = {};
   try { answerStats = JSON.parse(localStorage.getItem(statsKey) || "{}") || {}; } catch (_) {}
@@ -88,7 +89,9 @@
       next.addEventListener("click", () => {
         if (timer) clearTimeout(timer);
         timer = null;
+        allowManualNext = true;
         $("nextButton").click();
+        allowManualNext = false;
       });
       panel.appendChild(next);
     }
@@ -118,7 +121,7 @@
   // Block scripted navigation after feedback; real user clicks remain allowed.
   document.addEventListener("click", event => {
     const nextButton = event.target.closest("#nextButton");
-    if (nextButton && !event.isTrusted && !$("answerPanel")?.classList.contains("hidden")) {
+    if (nextButton && !event.isTrusted && !allowManualNext && !$("answerPanel")?.classList.contains("hidden")) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
