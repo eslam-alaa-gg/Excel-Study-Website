@@ -217,3 +217,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Portrait tablet / narrow desktop: keep the approved visual style,
+   but reflow the app into a single, full-width vertical reading column. */
+@media (orientation:portrait) and (min-width:700px), (min-width:901px) and (max-width:1180px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+  body{padding:18px clamp(14px,2.4vw,28px) 36px!important}
+  .topbar,.shell{width:100%!important;max-width:100%!important;min-width:0!important}
+  .topbar{margin-inline:auto!important}
+  .welcome-row{width:100%!important;max-width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}
+  .welcome-row>*{min-width:0!important;max-width:100%}
+  .stats-grid{width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .layout{width:100%!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .sidebar{position:static!important;top:auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
+  .category-nav{display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto!important;overscroll-behavior-inline:contain;padding:2px 1px 8px!important}
+  .category-nav>*{flex:0 0 auto!important;max-width:85%;white-space:nowrap}
+  .side-link{width:auto!important;max-width:100%;flex:0 0 auto!important}
+  .study-area,.study-topline,.question-card,.answer-panel{width:100%!important;max-width:100%!important;min-width:0!important}
+  .question-card{padding:clamp(20px,3vw,32px)!important}
+  .question-content,.question-content h2,.choices,.choice,.option{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere}
+  .navigation-row{width:100%;min-width:0;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center}
+  .nav-progress{min-width:0!important;text-align:center}
+  footer{width:100%;max-width:100%;flex-wrap:wrap!important}
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:620px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
