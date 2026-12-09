@@ -1,6 +1,6 @@
 // بنك الأسئلة المأخوذ من المذكرة النصية المرسلة في المحادثة.
 const QUESTIONS=[];
-function add(category,label,section,rows){rows.forEach((r,i)=>QUESTIONS.push({id:category+'-'+(i+1),category,label,section,question:r[0],answer:r[1],choices:r[2]||[]}));}
+function add(category,label,section,rows){rows.forEach((r,i)=>QUESTIONS.push({id:category+'-'+(QUESTIONS.filter(q=>q.category===category).length+1),category,label,section,question:r[0],answer:r[1],choices:r[2]||[]}));}
 add('tf','صح أم خطأ','أساسيات Excel',[
 ['المصنف Workbook هو الورقة الواحدة التي نعمل بداخلها، بينما ورقة العمل Sheet هي الملف بالكامل.','خطأ. المصنف هو الملف بالكامل، وورقة العمل هي الصفحة الموجودة داخله.'],
 ['تتكون ورقة العمل من 1,048,576 صفاً و16,384 عموداً.','صح.'],
