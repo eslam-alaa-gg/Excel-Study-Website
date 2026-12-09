@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f8"><meta name="description" content="مذكرة تفاعلية لمراجعة Microsoft Excel">
+<title>Excel Study | مراجعة إكسل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar glass">
+  <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">Ex</span><span><b>Excel Study</b><small>مساحة المراجعة الذكية</small></span></a>
+  <div class="top-actions"><button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">◐</button><button class="profile-pill"><span class="avatar">E</span><span>مذاكرتك</span></button></div>
+</header>
+<main class="shell">
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">MICROSOFT EXCEL · STUDY SPACE</span><h1>ذاكر بتركيز.<br><em>وتقدّم بثبات.</em></h1><p>كل أسئلة Excel وإجاباتها في مكان واحد، بتجربة هادئة تساعدك تراجع وتتابع تقدمك.</p><button class="primary-btn" id="startBtn">ابدأ المراجعة <span>←</span></button></div>
+ <div class="hero-art"><div class="art-orbit"></div><div class="book book-one"></div><div class="book book-two"></div><div class="book book-three"></div><div class="art-chip">✓ <span>خطوة جديدة نحو الإتقان</span></div></div>
+</section>
+<section class="stats-grid" id="stats">
+ <article class="stat-card mint"><span class="stat-icon">▤</span><small>إجمالي الأسئلة</small><strong id="totalCount">—</strong><span class="stat-note">في كل الأقسام</span></article>
+ <article class="stat-card lilac"><span class="stat-icon">✓</span><small>تمت مراجعتها</small><strong id="doneCount">0</strong><span class="stat-note">سؤال تمت مراجعته</span></article>
+ <article class="stat-card blue"><span class="stat-icon">☆</span><small>المحفوظات</small><strong id="savedCount">0</strong><span class="stat-note">أسئلة للعودة إليها</span></article>
+ <article class="stat-card dark"><div class="ring" id="progressRing"><span id="progressPercent">0%</span></div><small>إنجاز المراجعة</small><strong class="progress-label">تقدمك الحالي</strong></article>
+</section>
+<section class="workspace" id="study">
+ <aside class="sidebar glass"><div class="side-heading"><span>محتوى المذكرة</span><span class="tiny-count" id="sideTotal">—</span></div><button class="category active" data-category="all"><span class="cat-dot all-dot"></span><span>كل الأسئلة</span><b id="allCount">—</b></button><button class="category" data-category="tf"><span class="cat-dot mint-dot"></span><span>صح أم خطأ</span><b>58</b></button><button class="category" data-category="mcq"><span class="cat-dot blue-dot"></span><span>اختيار من متعدد</span><b>65</b></button><button class="category" data-category="extra"><span class="cat-dot lilac-dot"></span><span>أسئلة إضافية</span><b>41</b></button><div class="side-divider"></div><button class="category" data-filter="bookmarks"><span class="cat-dot saved-dot">☆</span><span>المحفوظات</span></button><button class="category" data-filter="unreviewed"><span class="cat-dot todo-dot">○</span><span>لم تتم مراجعتها</span></button><div class="side-tip"><span>✦</span><p>نصيحة صغيرة</p><small>حاول تجاوب بنفسك قبل ما تكشف الإجابة.</small></div></aside>
+ <section class="question-area">
+  <div class="section-head"><div><span class="eyebrow">YOUR STUDY SESSION</span><h2 id="sectionTitle">كل الأسئلة</h2><p id="sectionSub">راجع الأسئلة بالترتيب أو ابحث عن معلومة محددة.</p></div><div class="session-count"><b id="visibleCount">—</b><small>سؤال ظاهر</small></div></div>
+  <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث في الأسئلة والإجابات..." autocomplete="off"><kbd>⌘ K</kbd></label><select id="sortSelect" aria-label="ترتيب الأسئلة"><option value="default">الترتيب الأصلي</option><option value="unreviewed">غير المراجع أولاً</option><option value="bookmarked">المحفوظ أولاً</option></select></div>
+  <div class="question-list" id="questionList"></div>
+  <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>مفيش نتائج مطابقة</h3><p>جرّب كلمة بحث مختلفة أو غيّر القسم.</p></div>
+  <div class="pager"><button id="prevBtn" class="secondary-btn">السابق</button><span id="pageInfo">1 / 1</span><button id="nextBtn" class="secondary-btn">التالي</button></div>
+ </section>
+</section>
+<footer><span>Excel Study</span><span>صُمم للمراجعة بوضوح وهدوء</span></footer>
+</main>
+<script src="questions.js"></script><script src="app.js"></script>
+</body></html>
